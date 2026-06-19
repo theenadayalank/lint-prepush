@@ -12,6 +12,8 @@
 .gitignore
 .husky/
 .changeset/
+.claude/
+.vscode/
 eslint.config.js
 tsconfig.json
 tsup.config.ts

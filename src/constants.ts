@@ -1,1 +1,1 @@
-export const DEFAULT_BASE_BRANCH = "main";
+export const DEFAULT_BASE_BRANCH = 'main';

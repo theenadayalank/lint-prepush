@@ -24,7 +24,12 @@ function collectOutput(command: string, stderr: string, stdout: string, options:
   options.output.push(lines.join('\n'));
 }
 
-export async function execTask({ command, fileList, task, options }: ExecTaskParams): Promise<string> {
+export async function execTask({
+  command,
+  fileList,
+  task,
+  options,
+}: ExecTaskParams): Promise<string> {
   const [executor, ...rest] = command.split(' ');
   const args = [...rest, ...fileList];
   const start = process.hrtime();

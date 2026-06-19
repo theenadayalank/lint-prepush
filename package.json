@@ -19,20 +19,26 @@
     "typecheck": "tsc",
     "lint": "eslint src tests",
     "lint:fix": "eslint src tests --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{ts,js}\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{ts,js}\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build",
     "release": "changeset publish",
     "prepare": "husky"
   },
   "lint-prepush": {
-    "base": "master",
+    "base": "develop",
     "tasks": {
-      "*.ts": [
-        "eslint"
-      ]
-    }
+      "*.ts,*.js": {
+        "concurrent": [
+          "eslint",
+          "prettier --check"
+        ]
+      }
+    },
+    "verbose": true
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
@@ -44,6 +50,7 @@
     "eslint": "^10.0.0",
     "globals": "^17.6.0",
     "husky": "^9.1.7",
+    "prettier": "^3.8.4",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.61.1",
@@ -54,7 +61,6 @@
     "cosmiconfig": "^9.0.0",
     "debug": "^4.4.3",
     "execa": "^9.6.1",
-    "lint-prepush": "link:../../../Library/pnpm/global/5/node_modules/lint-prepush",
     "listr2": "^10.2.1",
     "micromatch": "^4.0.8",
     "zod": "^4.4.3"

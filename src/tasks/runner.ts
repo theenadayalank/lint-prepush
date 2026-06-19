@@ -8,7 +8,7 @@ type Ctx = Record<string, never>;
 export function createRunner(
   config: LintPrepushConfig,
   committedFiles: string[],
-  options: RunOptions
+  options: RunOptions,
 ): Listr<Ctx> {
   const resolved = resolveFileLists(config.tasks, committedFiles);
 
@@ -17,15 +17,18 @@ export function createRunner(
     const commands = isConcurrent ? commandList.concurrent : commandList;
 
     return {
-      title: `Linting ${fileFormat} files`,
-      skip: () => (fileList.length === 0 ? `No ${fileFormat} files found` : false),
+      title: `Checking ${fileFormat} files`,
+      skip: () => {
+        if (commands.length === 0) return `No commands for ${fileFormat} files`;
+        return fileList.length === 0 ? `No ${fileFormat} files found` : false;
+      },
       task: (_, task) =>
         task.newListr(
-          commands.map(command => ({
+          commands.map((command) => ({
             title: command,
             task: (__, t) => execTask({ command, fileList, task: t, options }),
           })),
-          { exitOnError: true, concurrent: isConcurrent }
+          { exitOnError: true, concurrent: isConcurrent },
         ),
     };
   });
