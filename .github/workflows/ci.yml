@@ -3,30 +3,40 @@ name: CI
 on:
   push:
     branches-ignore:
-      - 'release/**'
+      - master
   pull_request:
-    branches-ignore:
-      - 'release/**'
 
 jobs:
-  test:
+  ci:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Check out the code
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v5
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '24'
-        cache: 'yarn'
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
 
-    - name: Install dependencies
-      run: yarn install --frozen-lockfile
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: "pnpm"
 
-    - name: Run eslint
-      run: yarn lint .
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-    - name: Run tests
-      run: yarn test
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build

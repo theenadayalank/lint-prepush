@@ -23,19 +23,26 @@ npm install --save-dev lint-prepush
 yarn add --dev lint-prepush
 ```
 
-### Setting up the pre-push hook
-
-If you use [Husky](https://github.com/typicode/husky), add a pre-push hook so **lint-prepush** runs before each push:
+### Using pnpm
 
 ```bash
-npx husky add .husky/pre-push "npx lint-prepush"
+pnpm add --save-dev lint-prepush
 ```
 
-(If you don’t use Husky yet, run `npx husky init` first, then add the hook as above.)
+### Setting up the pre-push hook
+
+If you use [Husky](https://github.com/typicode/husky), set it up once and then add a pre-push hook so **lint-prepush** runs before each push:
+
+```bash
+npx husky init
+echo "npx lint-prepush" > .husky/pre-push
+```
+
+`husky init` also creates a `.husky/pre-commit` hook that runs your tests. Delete it if you don't need it.
 
 ## 🛠️ Configuration
 
-Once installed, configure **lint-prepush** in your `package.json` (under the `"lint-prepush"` key) or in a separate config file (e.g. `.lint-prepushrc.json`) to lint specific file types before pushing.
+Once installed, configure **lint-prepush** to check specific file types before pushing. Use a `"lint-prepush"` key in `package.json`, or any config file in your project root that [cosmiconfig supports](https://github.com/cosmiconfig/cosmiconfig#cosmiconfig) for the name `lint-prepush`, such as `.lint-prepushrc`.
 
 ### Basic Example: Lint JavaScript Files with ESLint
 
@@ -51,6 +58,8 @@ Once installed, configure **lint-prepush** in your `package.json` (under the `"l
 ```
 
 This ensures that **eslint** runs on all `.js` files in your commit, blocking pushes if any errors are found.
+
+**Supported patterns:** any file type, e.g. `*.js`, `*.{js,ts}`, `*.js,*.ts`, `src/**/*.ts`, `*.js,!*.test.js`. See [micromatch's matching features](https://github.com/micromatch/micromatch#matching-features) for the full syntax. Nested braces are not supported.
 
 ### ⚡ Concurrent Task Execution
 
